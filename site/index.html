@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#151211">
+  <title>Afterglow — Mira Vale · Phase Records</title>
+  <meta name="description" content="Listen to Afterglow, a cinematic electronic single by Mira Vale. Play the full track, watch the visualizer, or download the music and artwork.">
+  <meta property="og:type" content="music.song">
+  <meta property="og:title" content="Afterglow — Mira Vale">
+  <meta property="og:description" content="Play the new single from Mira Vale on Phase Records.">
+  <meta property="og:image" content="https://afterglow-mira-vale.heroicberet16.chatgpt.site/assets/afterglow.jpg">
+  <meta property="og:image:alt" content="Mira Vale silhouetted against a brilliant orange sky on the cover of Afterglow.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/phase.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/coast.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="waveform.js"></script>
+  <script defer src="visualizer.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="phase" viewBox="0 0 53 36">
+        <g fill="none" stroke="currentColor" stroke-width="2.2" transform="translate(26.5 18) skewX(-21)">
+          <ellipse cx="-13" rx="9.3" ry="15.7"/><ellipse cx="-6.5" rx="9.3" ry="15.7"/><ellipse rx="9.3" ry="15.7"/><ellipse cx="6.5" rx="9.3" ry="15.7"/><ellipse cx="13" rx="9.3" ry="15.7"/>
+        </g>
+      </symbol>
+      <symbol id="share" viewBox="0 0 24 24">
+        <circle cx="18" cy="5" r="3"/><circle cx="5.5" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.1 10.5 7.3-4M8.1 13.5l7.3 4"/>
+      </symbol>
+      <symbol id="play" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M8 5.86C8 4 9.92 3.11 11.38 4.03l16.08 10.15c1.32.83 1.32 2.81 0 3.64L11.38 27.97C9.92 28.89 8 28 8 26.14Z"/></symbol>
+      <symbol id="pause" viewBox="0 0 32 32"><rect fill="currentColor" stroke="none" x="7.5" y="5" width="6.1" height="22" rx="1.65"/><rect fill="currentColor" stroke="none" x="18.4" y="5" width="6.1" height="22" rx="1.65"/></symbol>
+      <symbol id="speaker" viewBox="0 0 24 24"><path d="M11.5 3.7 6.15 8.25H2.5v7.5h3.65l5.35 4.55zM15.2 8.4a5.1 5.1 0 0 1 0 7.2M18.1 5.4a9.25 9.25 0 0 1 0 13.2"/></symbol>
+      <symbol id="muted" viewBox="0 0 24 24"><path d="M11.5 3.7 6.15 8.25H2.5v7.5h3.65l5.35 4.55zM16.1 9.35l5.3 5.3m0-5.3-5.3 5.3"/></symbol>
+      <symbol id="visuals" viewBox="0 0 24 24"><path d="M2.5 10v4M6.3 6v12M10.1 3v18M13.9 8v8M17.7 5v14M21.5 9v6"/></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3.5 15.5v3.4c0 1 .7 1.6 1.7 1.6h13.6c1 0 1.7-.6 1.7-1.6v-3.4"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5.5 5.5 13 13m0-13-13 13"/></symbol>
+      <symbol id="link" viewBox="0 0 24 24"><path d="M10 13.9a4.65 4.65 0 0 0 6.5 0l3.2-3.25a4.65 4.65 0 0 0-6.55-6.6l-1.9 1.89M14 10.1a4.65 4.65 0 0 0-6.5 0l-3.2 3.25a4.65 4.65 0 1 0 6.55 6.6l1.9-1.89"/></symbol>
+      <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3.1 6 8.9 6.9L20.9 6"/></symbol>
+      <symbol id="done" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15"/></symbol>
+      <symbol id="stereo" viewBox="0 0 32 20"><circle cx="10" cy="10" r="8.2"/><circle cx="22" cy="10" r="8.2"/></symbol>
+    </defs>
+  </svg>
+  <div class="scenery" aria-hidden="true"></div>
+  <div class="release">
+    <header class="mast">
+      <div class="wordmark"><svg class="mark" aria-hidden="true"><use href="#phase"/></svg><span>Phase Records</span></div>
+      <nav aria-label="Release">
+        <button class="nav-credits" data-open="credits">Credits</button>
+        <button class="pill share" data-open="sharing"><svg class="icon" aria-hidden="true"><use href="#share"/></svg>Share</button>
+      </nav>
+    </header>
+    <main>
+      <div class="pressing">
+        <div class="vinyl" aria-hidden="true">
+          <div class="lacquer"></div><div class="rings"></div>
+          <div class="disc-spin">
+            <div class="paper">
+              <svg class="paper-type" viewBox="0 0 100 100" fill="currentColor">
+                <defs><path id="press-info" d="M50,50m-43,0a43,43 0 1,1 86,0a43,43 0 1,1 -86,0"/></defs>
+                <text><textPath href="#press-info" textLength="265">MIRA VALE · AFTERGLOW · PHASE RECORDS · 2026 · PR-001 · STEREO · 45 RPM · SIDE A · </textPath></text>
+                <text x="50" y="75" text-anchor="middle" font-size="5">AFTERGLOW</text>
+                <text x="84" y="52" text-anchor="middle" font-size="6">A</text>
+                <use href="#phase" width="28" height="18" x="36" y="15"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <button class="jacket" aria-label="View full-size cover art" data-open="artwork">
+          <img src="assets/afterglow.webp" alt="Afterglow by Mira Vale. A windblown profile against a vermilion sky, with the title in white handwriting." width="1254" height="1254" fetchpriority="high">
+          <span class="enlarge"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+        </button>
+      </div>
+      <section class="details" aria-labelledby="track-title">
+        <div class="eyebrow">New single</div>
+        <h1 id="track-title">Afterglow</h1>
+        <p class="artist">Mira Vale</p>
+        <div class="deck" id="deck" role="group" aria-label="Audio player">
+          <button class="play" aria-label="Play Afterglow" title="Play (Space)">
+            <svg aria-hidden="true" class="icon"><use href="#play"/></svg>
+          </button>
+          <div class="timeline">
+            <div class="seek">
+              <canvas class="wave" aria-hidden="true"></canvas>
+              <input class="position" aria-label="Seek through Afterglow" aria-valuetext="0:00 of 2:53" type="range" min="0" max="173" value="0" step="0.1">
+              <output class="preview" aria-hidden="true"></output>
+            </div>
+            <div class="times" aria-hidden="true"><span class="elapsed">0:00</span><span class="duration">2:53</span></div>
+          </div>
+          <div class="volume">
+            <button class="mute" aria-label="Mute" title="Mute (M)"><svg class="icon" aria-hidden="true"><use href="#speaker"/></svg></button>
+            <div class="volume-pop"><input type="range" min="0" max="100" value="100" step="1" aria-label="Volume"></div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="pill" data-open="experience"><svg class="icon" aria-hidden="true"><use href="#visuals"/></svg>Visualizer</button>
+          <button class="pill" data-open="downloads"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download</button>
+        </div>
+        <audio id="master" preload="metadata" src="assets/afterglow.mp3"></audio>
+        <noscript><p><a href="assets/afterglow.mp3">Listen to the full single</a> · <a href="assets/afterglow.jpg">Get the artwork</a></p></noscript>
+      </section>
+    </main>
+    <footer>
+      <span class="copyright"><span>℗ &amp; </span>© 2026 Phase Records</span>
+      <nav class="platforms" aria-label="Music platforms">
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube (opens in a new tab)" title="YouTube">
+          <svg class="youtube" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" aria-label="Spotify (opens in a new tab)" title="Spotify">
+          <svg class="spotify" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+        </a>
+        <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer" aria-label="Apple Music (opens in a new tab)" title="Apple Music">
+          <svg class="applemusic" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.994 6.124a9.23 9.23 0 00-.24-2.19c-.317-1.31-1.062-2.31-2.18-3.043a5.022 5.022 0 00-1.877-.726 10.496 10.496 0 00-1.564-.15c-.04-.003-.083-.01-.124-.013H5.986c-.152.01-.303.017-.455.026-.747.043-1.49.123-2.193.4-1.336.53-2.3 1.452-2.865 2.78-.192.448-.292.925-.363 1.408-.056.392-.088.785-.1 1.18 0 .032-.007.062-.01.093v12.223c.01.14.017.283.027.424.05.815.154 1.624.497 2.373.65 1.42 1.738 2.353 3.234 2.801.42.127.856.187 1.293.228.555.053 1.11.06 1.667.06h11.03a12.5 12.5 0 001.57-.1c.822-.106 1.596-.35 2.295-.81a5.046 5.046 0 001.88-2.207c.186-.42.293-.87.37-1.324.113-.675.138-1.358.137-2.04-.002-3.8 0-7.595-.003-11.393zm-6.423 3.99v5.712c0 .417-.058.827-.244 1.206-.29.59-.76.962-1.388 1.14-.35.1-.706.157-1.07.173-.95.045-1.773-.6-1.943-1.536a1.88 1.88 0 011.038-2.022c.323-.16.67-.25 1.018-.324.378-.082.758-.153 1.134-.24.274-.063.457-.23.51-.516a.904.904 0 00.02-.193c0-1.815 0-3.63-.002-5.443a.725.725 0 00-.026-.185c-.04-.15-.15-.243-.304-.234-.16.01-.318.035-.475.066-.76.15-1.52.303-2.28.456l-2.325.47-1.374.278c-.016.003-.032.01-.048.013-.277.077-.377.203-.39.49-.002.042 0 .086 0 .13-.002 2.602 0 5.204-.003 7.805 0 .42-.047.836-.215 1.227-.278.64-.77 1.04-1.434 1.233-.35.1-.71.16-1.075.172-.96.036-1.755-.6-1.92-1.544-.14-.812.23-1.685 1.154-2.075.357-.15.73-.232 1.108-.31.287-.06.575-.116.86-.177.383-.083.583-.323.6-.714v-.15c0-2.96 0-5.922.002-8.882 0-.123.013-.25.042-.37.07-.285.273-.448.546-.518.255-.066.515-.112.774-.165.733-.15 1.466-.296 2.2-.444l2.27-.46c.67-.134 1.34-.27 2.01-.403.22-.043.442-.088.663-.106.31-.025.523.17.554.482.008.073.012.148.012.223.002 1.91.002 3.822 0 5.732z"/></svg>
+        </a>
+      </nav>
+      <div class="catalog"><span>PR–001</span><i></i><span class="stereo"><svg class="icon" aria-hidden="true"><use href="#stereo"/></svg>Stereo</span></div>
+    </footer>
+  </div>
+  <dialog id="credits" aria-labelledby="credits-title" class="sheet">
+    <div class="panel">
+      <button class="dismiss" aria-label="Close credits" data-close><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      <h2 id="credits-title">Credits</h2>
+      <div class="release-line"><img src="assets/afterglow.webp" width="66" height="66" alt=""><div><b>Afterglow</b><span>Mira Vale</span></div></div>
+      <dl>
+        <div><dt>Music &amp; production</dt><dd>Mira Vale</dd></div>
+        <div><dt>Mix &amp; mastering</dt><dd>Phase Studio</dd></div>
+        <div><dt>Artwork &amp; visualizer</dt><dd>Phase Studio</dd></div>
+        <div><dt>Label</dt><dd>Phase Records</dd></div>
+        <div><dt>Released</dt><dd>15 December 2026</dd></div>
+      </dl>
+      <p class="fine">PR–001 &nbsp; / &nbsp; Electronic &nbsp; / &nbsp; 92 BPM &nbsp; / &nbsp; B minor</p>
+    </div>
+  </dialog>
+  <dialog id="sharing" aria-labelledby="share-title" class="sheet">
+    <div class="panel">
+      <button class="dismiss" aria-label="Close sharing" data-close><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      <h2 id="share-title">Share</h2>
+      <div class="release-line"><img src="assets/afterglow.webp" width="66" height="66" alt=""><div><b>Afterglow</b><span>Mira Vale</span></div></div>
+      <button class="option" id="copy"><svg class="icon" aria-hidden="true"><use href="#link"/></svg><span>Copy link</span></button>
+      <input id="fallbackLink" readonly aria-label="Release link to copy" hidden>
+      <a class="option" id="email"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Send by email</a>
+      <button class="option" id="nativeShare" hidden><svg class="icon" aria-hidden="true"><use href="#share"/></svg>More options</button>
+    </div>
+  </dialog>
+  <dialog id="downloads" aria-labelledby="downloads-title" class="sheet">
+    <div class="panel">
+      <button class="dismiss" aria-label="Close downloads" data-close><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      <h2 id="downloads-title">Download</h2>
+      <div class="release-line"><img src="assets/afterglow.webp" width="66" height="66" alt=""><div><b>Afterglow</b><span>Mira Vale</span></div></div>
+      <a class="option" href="assets/afterglow.mp3" download="Mira Vale - Afterglow.mp3"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Full track <span class="format">MP3</span></a>
+      <a class="option" href="assets/afterglow.jpg" download="Mira Vale - Afterglow.jpg"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Cover art <span class="format">JPG</span></a>
+    </div>
+  </dialog>
+  <dialog id="artwork" class="lightbox" aria-label="Afterglow cover artwork">
+    <button class="dismiss" aria-label="Close cover artwork" data-close><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <img loading="lazy" src="assets/afterglow.jpg" width="1254" height="1254" alt="Cover of Afterglow by Mira Vale">
+    <a class="pill" href="assets/afterglow.jpg" download="Mira Vale - Afterglow.jpg"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Save cover art</a>
+  </dialog>
+  <dialog id="experience" aria-label="Afterglow visualizer">
+    <canvas id="sunset" aria-hidden="true"></canvas>
+    <div class="cinema-top">
+      <div class="now"><span>Afterglow</span><span>Mira Vale</span></div>
+      <button class="dismiss" aria-label="Close visualizer" data-close><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div id="cinema-player"></div>
+  </dialog>
+  <div id="announcement" role="status" aria-live="polite"></div>
+</body>
+</html>
